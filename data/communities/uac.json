@@ -1,0 +1,26 @@
+{
+  "id": "uac",
+  "slug": "uac",
+  "name": "Uganda AIDS Commission",
+  "type": "Government Institution",
+  "summary": "Leads national coordination of Uganda's HIV and AIDS response and development of the National HIV and AIDS Research Database.",
+  "description": "The Uganda AIDS Commission will coordinate development of the National HIV and AIDS Research Database, work with research institutions and UNCST, integrate the database with the UAC data warehouse and generate targeted information products.",
+  "website": "https://uac.go.ug",
+  "email": "info@uac.go.ug",
+  "phone": "+256 417 777 901",
+  "logo": "",
+  "regions": [
+    "Central",
+    "Eastern",
+    "Northern",
+    "Western"
+  ],
+  "districtCoverage": [
+    "National"
+  ],
+  
+  "projectIds": [],
+  "featured": true,
+  "published": true,
+  "updatedAt": "2026-11-23T11:30:00.000Z"
+}

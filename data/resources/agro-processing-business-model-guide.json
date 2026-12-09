@@ -1,0 +1,22 @@
+{
+  "id": "agro-processing-business-model-guide",
+  "slug": "agro-processing-business-model-guide",
+  "title": "HIV Research Data Management Guide",
+  "type": "Report",
+  "summary": "Guidance on documentation, metadata, access and responsible sharing of HIV research data.",
+  "description": "Guidance on documentation, metadata, access and responsible sharing of HIV research data. Prepared for national HIV progr",
+  "fileUrl": "",
+  "externalUrl": "https://www.uac.go.ug/resources",
+  "_removedThemeIds": [
+    "research-and-evidence",
+    "policy-and-regulation"
+  ],
+  "_removedTechnologyIds": [
+    "biogas-digesters",
+    "drip-irrigation"
+  ],
+  "publicationDate": "2024-06-01",
+  "featured": false,
+  "published": true,
+  "updatedAt": "2026-11-20T10:00:00.000Z"
+}

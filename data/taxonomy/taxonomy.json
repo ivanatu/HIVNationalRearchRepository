@@ -1,0 +1,388 @@
+{
+  "districts": [
+    {
+      "id": "d-01",
+      "name": "Kampala",
+      "slug": "kampala"
+    },
+    {
+      "id": "d-02",
+      "name": "Wakiso",
+      "slug": "wakiso"
+    },
+    {
+      "id": "d-03",
+      "name": "Mukono",
+      "slug": "mukono"
+    },
+    {
+      "id": "d-04",
+      "name": "Jinja",
+      "slug": "jinja"
+    },
+    {
+      "id": "d-05",
+      "name": "Mbale",
+      "slug": "mbale"
+    },
+    {
+      "id": "d-06",
+      "name": "Soroti",
+      "slug": "soroti"
+    },
+    {
+      "id": "d-07",
+      "name": "Lira",
+      "slug": "lira"
+    },
+    {
+      "id": "d-08",
+      "name": "Gulu",
+      "slug": "gulu"
+    },
+    {
+      "id": "d-09",
+      "name": "Arua",
+      "slug": "arua"
+    },
+    {
+      "id": "d-10",
+      "name": "Mbarara",
+      "slug": "mbarara"
+    },
+    {
+      "id": "d-11",
+      "name": "Kasese",
+      "slug": "kasese"
+    },
+    {
+      "id": "d-12",
+      "name": "Fort Portal (Kabarole)",
+      "slug": "fort-portal"
+    },
+    {
+      "id": "d-13",
+      "name": "Hoima",
+      "slug": "hoima"
+    },
+    {
+      "id": "d-14",
+      "name": "Masindi",
+      "slug": "masindi"
+    },
+    {
+      "id": "d-15",
+      "name": "Kabale",
+      "slug": "kabale"
+    },
+    {
+      "id": "d-16",
+      "name": "Kisoro",
+      "slug": "kisoro"
+    },
+    {
+      "id": "d-17",
+      "name": "Masaka",
+      "slug": "masaka"
+    },
+    {
+      "id": "d-18",
+      "name": "Rakai",
+      "slug": "rakai"
+    },
+    {
+      "id": "d-19",
+      "name": "Iganga",
+      "slug": "iganga"
+    },
+    {
+      "id": "d-20",
+      "name": "Tororo",
+      "slug": "tororo"
+    },
+    {
+      "id": "d-21",
+      "name": "Adjumani",
+      "slug": "adjumani"
+    },
+    {
+      "id": "d-22",
+      "name": "Kitgum",
+      "slug": "kitgum"
+    },
+    {
+      "id": "d-23",
+      "name": "Kayunga",
+      "slug": "kayunga"
+    },
+    {
+      "id": "d-24",
+      "name": "Ntungamo",
+      "slug": "ntungamo"
+    },
+    {
+      "id": "d-25",
+      "name": "Bushenyi",
+      "slug": "bushenyi"
+    }
+  ],
+  "regions": [
+    {
+      "id": "r-01",
+      "name": "Central",
+      "slug": "central"
+    },
+    {
+      "id": "r-02",
+      "name": "Eastern",
+      "slug": "eastern"
+    },
+    {
+      "id": "r-03",
+      "name": "Northern",
+      "slug": "northern"
+    },
+    {
+      "id": "r-04",
+      "name": "Western",
+      "slug": "western"
+    }
+  ],
+  "valueChains": [
+    {
+      "id": "vc-01",
+      "name": "HIV Prevention",
+      "slug": "hiv-prevention"
+    },
+    {
+      "id": "vc-02",
+      "name": "Care and Treatment",
+      "slug": "care-and-treatment"
+    },
+    {
+      "id": "vc-03",
+      "name": "Social Support and Protection",
+      "slug": "social-support-and-protection"
+    },
+    {
+      "id": "vc-04",
+      "name": "Systems Strengthening",
+      "slug": "systems-strengthening"
+    },
+    {
+      "id": "vc-05",
+      "name": "Monitoring and Evaluation",
+      "slug": "monitoring-and-evaluation"
+    }
+  ],
+  "_removedProjectStatuses": [
+    {
+      "id": "ps-01",
+      "name": "Planned",
+      "slug": "planned"
+    },
+    {
+      "id": "ps-02",
+      "name": "Ongoing",
+      "slug": "ongoing"
+    },
+    {
+      "id": "ps-03",
+      "name": "Completed",
+      "slug": "completed"
+    }
+  ],
+  "resourceTypes": [
+    {
+      "id": "rt-01",
+      "name": "Report",
+      "slug": "report"
+    },
+    {
+      "id": "rt-02",
+      "name": "Policy Brief",
+      "slug": "policy-brief"
+    },
+    {
+      "id": "rt-03",
+      "name": "Research Paper",
+      "slug": "research-paper"
+    },
+    {
+      "id": "rt-04",
+      "name": "Journal Article",
+      "slug": "journal-article"
+    },
+    {
+      "id": "rt-05",
+      "name": "Conference Proceeding",
+      "slug": "conference-proceeding"
+    },
+    {
+      "id": "rt-06",
+      "name": "Government Document",
+      "slug": "government-document"
+    },
+    {
+      "id": "rt-07",
+      "name": "Thesis or Dissertation",
+      "slug": "thesis-or-dissertation"
+    },
+    {
+      "id": "rt-08",
+      "name": "Book",
+      "slug": "book"
+    },
+    {
+      "id": "rt-09",
+      "name": "Magazine or News Article",
+      "slug": "magazine-or-news-article"
+    },
+    {
+      "id": "rt-10",
+      "name": "Dataset",
+      "slug": "dataset"
+    },
+    {
+      "id": "rt-11",
+      "name": "Video",
+      "slug": "video"
+    },
+    {
+      "id": "rt-12",
+      "name": "Audio",
+      "slug": "audio"
+    },
+    {
+      "id": "rt-13",
+      "name": "Presentation",
+      "slug": "presentation"
+    }
+  ],
+  "communityTypes": [
+    {
+      "id": "pt-01",
+      "name": "Government Institution",
+      "slug": "government-institution"
+    },
+    {
+      "id": "pt-02",
+      "name": "Research Institution",
+      "slug": "research-institution"
+    },
+    {
+      "id": "pt-03",
+      "name": "Academic Institution",
+      "slug": "academic-institution"
+    },
+    {
+      "id": "pt-04",
+      "name": "Internal Review Board",
+      "slug": "internal-review-board"
+    },
+    {
+      "id": "pt-05",
+      "name": "Professional Association",
+      "slug": "professional-association"
+    },
+    {
+      "id": "pt-06",
+      "name": "Development Community",
+      "slug": "development-community"
+    },
+    {
+      "id": "pt-07",
+      "name": "Civil Society Organisation",
+      "slug": "civil-society-organisation"
+    },
+    {
+      "id": "pt-08",
+      "name": "UN Agency",
+      "slug": "un-agency"
+    }
+  ],
+  "_removedTechnologyCategories": [
+    {
+      "id": "tc-01",
+      "name": "Solar Energy",
+      "slug": "solar-energy"
+    },
+    {
+      "id": "tc-02",
+      "name": "Biogas / Biomass",
+      "slug": "biogas-biomass"
+    },
+    {
+      "id": "tc-03",
+      "name": "Irrigation Systems",
+      "slug": "irrigation-systems"
+    },
+    {
+      "id": "tc-04",
+      "name": "Post-Harvest & Processing",
+      "slug": "post-harvest-processing"
+    },
+    {
+      "id": "tc-05",
+      "name": "Cold Chain & Storage",
+      "slug": "cold-chain-storage"
+    },
+    {
+      "id": "tc-06",
+      "name": "Wind Energy",
+      "slug": "wind-energy"
+    },
+    {
+      "id": "tc-07",
+      "name": "Hybrid Systems",
+      "slug": "hybrid-systems"
+    },
+    {
+      "id": "tc-08",
+      "name": "Digital & ICT Tools",
+      "slug": "digital-ict"
+    }
+  ],
+  "beneficiaryTags": [
+    {
+      "id": "bt-01",
+      "name": "People Living with HIV",
+      "slug": "people-living-with-hiv"
+    },
+    {
+      "id": "bt-02",
+      "name": "Adolescents and Youth",
+      "slug": "adolescents-and-youth"
+    },
+    {
+      "id": "bt-03",
+      "name": "Women and Girls",
+      "slug": "women-and-girls"
+    },
+    {
+      "id": "bt-04",
+      "name": "Key Populations",
+      "slug": "key-populations"
+    },
+    {
+      "id": "bt-05",
+      "name": "Pregnant and Breastfeeding Women",
+      "slug": "pregnant-and-breastfeeding-women"
+    },
+    {
+      "id": "bt-06",
+      "name": "Healthcare Workers",
+      "slug": "healthcare-workers"
+    },
+    {
+      "id": "bt-07",
+      "name": "Community Members",
+      "slug": "community-members"
+    },
+    {
+      "id": "bt-08",
+      "name": "Programme Managers",
+      "slug": "programme-managers"
+    }
+  ]
+}

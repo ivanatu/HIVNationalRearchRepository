@@ -1,0 +1,22 @@
+{
+  "id": "solar-milling-enterprise-guide",
+  "slug": "solar-milling-enterprise-guide",
+  "title": "PrEP Programme Implementation Guide",
+  "type": "Report",
+  "summary": "Practical guidance for PrEP delivery, monitoring and retention in Uganda.",
+  "description": "Practical guidance for PrEP delivery, monitoring and retention in Uganda. Prepared for national HIV progr",
+  "fileUrl": "",
+  "externalUrl": "https://www.uac.go.ug/resources",
+  "_removedThemeIds": [
+    "research-and-evidence",
+    "policy-and-regulation"
+  ],
+  "_removedTechnologyIds": [
+    "biogas-digesters",
+    "drip-irrigation"
+  ],
+  "publicationDate": "2024-06-01",
+  "featured": false,
+  "published": true,
+  "updatedAt": "2026-11-20T10:00:00.000Z"
+}

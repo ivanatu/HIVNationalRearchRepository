@@ -1,0 +1,22 @@
+{
+  "id": "biogas-programme-report-2023",
+  "slug": "biogas-programme-report-2023",
+  "title": "HIV Programme Performance Report 2023",
+  "type": "Report",
+  "summary": "Annual evidence summary of HIV testing, treatment, viral load and programme performance.",
+  "description": "Annual evidence summary of HIV testing, treatment, viral load and programme performance. Prepared for national HIV progr",
+  "fileUrl": "",
+  "externalUrl": "https://www.uac.go.ug/resources",
+  "_removedThemeIds": [
+    "research-and-evidence",
+    "policy-and-regulation"
+  ],
+  "_removedTechnologyIds": [
+    "biogas-digesters",
+    "drip-irrigation"
+  ],
+  "publicationDate": "2024-06-01",
+  "featured": false,
+  "published": true,
+  "updatedAt": "2026-11-20T10:00:00.000Z"
+}

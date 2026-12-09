@@ -1,0 +1,22 @@
+{
+  "id": "dairy-value-chain-solar-report",
+  "slug": "dairy-value-chain-solar-report",
+  "title": "Key Populations HIV Response Report",
+  "type": "Report",
+  "summary": "A report synthesising evidence and programme responses for key population communities.",
+  "description": "A report synthesising evidence and programme responses for key population communities. Prepared for national HIV progr",
+  "fileUrl": "",
+  "externalUrl": "https://www.uac.go.ug/resources",
+  "_removedThemeIds": [
+    "research-and-evidence",
+    "policy-and-regulation"
+  ],
+  "_removedTechnologyIds": [
+    "biogas-digesters",
+    "drip-irrigation"
+  ],
+  "publicationDate": "2024-06-01",
+  "featured": false,
+  "published": true,
+  "updatedAt": "2026-11-20T10:00:00.000Z"
+}

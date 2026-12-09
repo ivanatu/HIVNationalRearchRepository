@@ -1,0 +1,22 @@
+{
+  "id": "cold-chain-case-study-dairy",
+  "slug": "cold-chain-case-study-dairy",
+  "title": "PMTCT and Maternal HIV Care Case Study",
+  "type": "Report",
+  "summary": "An implementation case study of integrated maternal HIV care and prevention of mother-to-child transmission.",
+  "description": "An implementation case study of integrated maternal HIV care and prevention of mother-to-child transmission. Prepared for national HIV progr",
+  "fileUrl": "",
+  "externalUrl": "https://www.uac.go.ug/resources",
+  "_removedThemeIds": [
+    "research-and-evidence",
+    "policy-and-regulation"
+  ],
+  "_removedTechnologyIds": [
+    "biogas-digesters",
+    "drip-irrigation"
+  ],
+  "publicationDate": "2024-06-01",
+  "featured": false,
+  "published": true,
+  "updatedAt": "2026-11-20T10:00:00.000Z"
+}

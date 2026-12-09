@@ -1,0 +1,26 @@
+{
+  "id": "unhro",
+  "slug": "unhro",
+  "name": "Uganda National Health Research Organization",
+  "type": "Government / Research Institution",
+  "summary": "Uganda National Health Research Organization contributes research, technical expertise or programme evidence to Uganda's HIV and AIDS response.",
+  "description": "Uganda National Health Research Organization is identified as a priority institution for collaboration in developing the National HIV and AIDS Research Database. Its evidence, research reports and institutional data will support centralized access, thematic categorization and use in HIV policy and programming.",
+  "website": "",
+  "email": "",
+  "phone": "",
+  "logo": "",
+  "regions": [
+    "Central",
+    "Eastern",
+    "Northern",
+    "Western"
+  ],
+  "districtCoverage": [
+    "National"
+  ],
+  
+  "projectIds": [],
+  "featured": false,
+  "published": true,
+  "updatedAt": "2026-11-23T11:30:00.000Z"
+}

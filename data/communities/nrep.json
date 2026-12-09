@@ -1,0 +1,23 @@
+{
+  "id": "nrep",
+  "slug": "nrep",
+  "name": "Uganda AIDS Commission",
+  "type": "Government / Health Institution",
+  "summary": "Uganda AIDS Commission contributes to Uganda's HIV response through research, policy, programme implementation or technical support.",
+  "description": "Uganda AIDS Commission is a community to HIV policy, research and service delivery in Uganda. Activities include evidence generation, capacity strengthening, programme coordination and support to national health priorities.",
+  "website": "https://www.uac.go.ug",
+  "email": "info@uac.go.ug",
+  "phone": "+256 417 777 901",
+  "logo": "",
+  "regions": [
+    "Central"
+  ],
+  "districtCoverage": [
+    "National"
+  ],
+  
+  "projectIds": [],
+  "featured": true,
+  "published": true,
+  "updatedAt": "2026-11-20T10:00:00.000Z"
+}

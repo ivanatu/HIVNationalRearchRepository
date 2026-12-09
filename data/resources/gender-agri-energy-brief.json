@@ -1,0 +1,22 @@
+{
+  "id": "gender-agri-energy-brief",
+  "slug": "gender-agri-energy-brief",
+  "title": "Gender and HIV in Uganda",
+  "type": "Report",
+  "summary": "Evidence and recommendations for gender-responsive HIV prevention and care programmes.",
+  "description": "Evidence and recommendations for gender-responsive HIV prevention and care programmes. Prepared for national HIV progr",
+  "fileUrl": "",
+  "externalUrl": "https://www.uac.go.ug/resources",
+  "_removedThemeIds": [
+    "research-and-evidence",
+    "policy-and-regulation"
+  ],
+  "_removedTechnologyIds": [
+    "biogas-digesters",
+    "drip-irrigation"
+  ],
+  "publicationDate": "2024-06-01",
+  "featured": false,
+  "published": true,
+  "updatedAt": "2026-11-20T10:00:00.000Z"
+}

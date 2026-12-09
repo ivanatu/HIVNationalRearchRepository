@@ -1,0 +1,45 @@
+{
+  "hero": {
+    "title": "Developing a National HIV and AIDS Research Database",
+    "subtitle": "A comprehensive, centralized and searchable repository for HIV and AIDS research in Uganda — including planned, ongoing and completed research.",
+    "ctaLabel": "Explore the Concept",
+    "ctaUrl": "/about",
+    "backgroundImage": ""
+  },
+  "stats": {
+    "projects": 12,
+    "_removedTechnologies": 8,
+    "_removedThemes": 8,
+    "communities": 27,
+    "resources": 11,
+    "districts": 49
+  },
+  "featuredProjectIds": [
+    "project-001",
+    "project-002",
+    "project-003"
+  ],
+  "_removedFeaturedTechnologyIds": [
+    "solar-water-pumping",
+    "biogas-digesters",
+    "solar-powered-milling"
+  ],
+  "_removedFeaturedThemeIds": [
+    "technologies-and-innovations",
+    "productive-use-of-energy",
+    "financing-and-business-models"
+  ],
+  "featuredCommunityIds": [
+    "nrep",
+    "maaif",
+    "giz-uganda"
+  ],
+  "featuredResourceIds": [
+    "uganda-agri-energy-landscape-2024",
+    "solar-pumping-practical-guide",
+    "productive-use-energy-policy-brief"
+  ],
+  "contactEmail": "uac@uac.go.ug",
+  "contactPhone": "+256 414 288065",
+  "aboutSummary": "The Uganda AIDS Commission is developing a National HIV and AIDS Research Database with internal DPRP and DPSI teams, hosted at NITA-U and maintained by UAC staff."
+}

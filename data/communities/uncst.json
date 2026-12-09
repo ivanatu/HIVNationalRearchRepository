@@ -1,0 +1,26 @@
+{
+  "id": "uncst",
+  "slug": "uncst",
+  "name": "Uganda National Council for Science and Technology",
+  "type": "Government Institution",
+  "summary": "Uganda National Council for Science and Technology contributes research, technical expertise or programme evidence to Uganda's HIV and AIDS response.",
+  "description": "Uganda National Council for Science and Technology is identified as a priority institution for collaboration in developing the National HIV and AIDS Research Database. Its evidence, research reports and institutional data will support centralized access, thematic categorization and use in HIV policy and programming.",
+  "website": "",
+  "email": "",
+  "phone": "",
+  "logo": "",
+  "regions": [
+    "Central",
+    "Eastern",
+    "Northern",
+    "Western"
+  ],
+  "districtCoverage": [
+    "National"
+  ],
+  
+  "projectIds": [],
+  "featured": true,
+  "published": true,
+  "updatedAt": "2026-11-23T11:30:00.000Z"
+}
