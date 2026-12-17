@@ -236,7 +236,7 @@ export const PATCH = withApiHandler(
           $set: validated,
         },
         {
-          new: true,
+          returnDocument: "after",
           runValidators: true,
         }
       )

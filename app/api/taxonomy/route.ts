@@ -68,7 +68,7 @@ export async function PUT(req: Request) {
         existing._id,
         validated,
         {
-          new: true,
+          returnDocument: "after",
           runValidators: true,
         }
       );
