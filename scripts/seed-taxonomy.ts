@@ -10,22 +10,31 @@ async function run() {
   await connectDB();
 
   const taxonomy = {
-    valueChains: [
+    thematicAreas: [
       {
-        name: "Coffee",
-        slug: "coffee",
+        name: "HIV prevention",
+        slug: "hiv-prevention",
+        description: "Biomedical, behavioural and structural prevention research.",
       },
       {
-        name: "Dairy",
-        slug: "dairy",
+        name: "Care and treatment",
+        slug: "care-and-treatment",
+        description: "Clinical care, treatment and retention in care evidence.",
       },
       {
-        name: "Maize",
-        slug: "maize",
+        name: "Social support and protection",
+        slug: "social-support-and-protection",
+        description: "Social, economic and community support for people affected by HIV.",
       },
       {
-        name: "Poultry",
-        slug: "poultry",
+        name: "Systems strengthening",
+        slug: "systems-strengthening",
+        description: "Health systems, governance, workforce and service delivery research.",
+      },
+      {
+        name: "Monitoring and evaluation",
+        slug: "monitoring-and-evaluation",
+        description: "Surveillance, indicators, programme performance and impact evidence.",
       },
     ],
 

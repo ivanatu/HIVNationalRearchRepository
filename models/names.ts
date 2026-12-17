@@ -5,5 +5,4 @@ export const MODEL_NAMES = {
   RESOURCE: "Resource",
   SUBMISSION: "Submission",
   TAXONOMY: "Taxonomy",
-  SITE_CONFIG: "SiteConfig",
 } as const;

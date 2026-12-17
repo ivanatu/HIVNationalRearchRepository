@@ -10,7 +10,7 @@
     "migrate:data": "npx --yes tsx scripts/migrate-json-to-mongodb.ts",
     "migrate:communities": "npx --yes tsx scripts/migrate-communities.ts",
     "seed:taxonomy": "tsx scripts/seed-taxonomy.ts",
-    "seed:site-config": "tsx scripts/seed-site-config.ts",
+    "migrate:thematic-areas": "npx --yes tsx scripts/migrate-thematic-areas.ts",
     "migrate:submitters": "npx --yes tsx scripts/migrate-submitter-role.ts"
   },
   "dependencies": {

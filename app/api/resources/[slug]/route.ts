@@ -147,9 +147,9 @@ export const PUT =
 
       if (validated.thematicArea !== undefined) {
         const taxonomy = await TaxonomyModel.findOne()
-          .select("valueChains")
+          .select("thematicAreas")
           .lean();
-        const validThematicArea = taxonomy?.valueChains.some(
+        const validThematicArea = taxonomy?.thematicAreas.some(
           (area: { slug: string }) => area.slug === validated.thematicArea
         );
         if (!validThematicArea) {

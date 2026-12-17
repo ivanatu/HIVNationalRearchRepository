@@ -112,9 +112,9 @@ export const POST =
         resourceSchema.parse(body);
 
       const taxonomy = await TaxonomyModel.findOne()
-        .select("valueChains")
+        .select("thematicAreas")
         .lean();
-      const validThematicArea = taxonomy?.valueChains.some(
+      const validThematicArea = taxonomy?.thematicAreas.some(
         (area: { slug: string }) => area.slug === validated.thematicArea
       );
       if (!validThematicArea) {

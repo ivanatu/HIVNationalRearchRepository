@@ -2,13 +2,15 @@ import Link from "next/link";
 import Header from "@/components/public/Header";
 import Footer from "@/components/public/Footer";
 import type { Metadata } from "next";
+import { getTaxonomy } from "@/lib/data/taxonomy";
 
 export const metadata: Metadata = {
   title: "About the National HIV and AIDS Research Database",
   description: "Concept and implementation plan for Uganda's national HIV and AIDS research database.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { thematicAreas } = await getTaxonomy();
   const objectives = [
     "Identify and consult research institutions through RASP SCE.",
     "Develop and sign memoranda of understanding with collaborating institutions.",
@@ -32,14 +34,6 @@ export default function AboutPage() {
     "Infectious Diseases Institute",
     "Makerere University–Johns Hopkins University Research Collaboration",
     "Baylor Uganda",
-  ];
-
-  const thematicAreas = [
-    ["HIV prevention", "Biomedical, behavioural and structural prevention research."],
-    ["Care and treatment", "Clinical care, treatment and retention in care evidence."],
-    ["Social support and protection", "Social, economic and community support for people affected by HIV."],
-    ["Systems strengthening", "Health systems, governance, workforce and service delivery research."],
-    ["Monitoring and evaluation", "Surveillance, indicators, programme performance and impact evidence."],
   ];
 
   return (
@@ -128,12 +122,15 @@ export default function AboutPage() {
               <section>
                 <h2 className="text-2xl font-bold text-gray-900">Thematic organization</h2>
                 <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                  {thematicAreas.map(([title, description]) => (
-                    <div key={title} className="rounded-xl border border-gray-200 p-5">
-                      <h3 className="font-bold text-primary-800 capitalize">{title}</h3>
-                      <p className="mt-2 text-sm leading-6 text-gray-600">{description}</p>
+                  {thematicAreas.map((area) => (
+                    <div key={area.id} className="rounded-xl border border-gray-200 p-5">
+                      <h3 className="font-bold text-primary-800 capitalize">{area.name}</h3>
+                      <p className="mt-2 text-sm leading-6 text-gray-600">{area.description || "HIV and AIDS research classified under this thematic area."}</p>
                     </div>
                   ))}
+                  {!thematicAreas.length && (
+                    <p className="text-sm text-gray-500">Thematic areas will be available soon.</p>
+                  )}
                 </div>
               </section>
 

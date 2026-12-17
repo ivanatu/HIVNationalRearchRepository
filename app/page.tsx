@@ -46,7 +46,7 @@ export default async function HomePage() {
 
         <section className="border-b border-gray-200 bg-white">
           <div className="mx-auto grid max-w-5xl grid-cols-2 divide-x divide-gray-200 px-4 sm:px-6 md:grid-cols-3">
-            {[{label:"Research items",value:resources.length},{label:"Thematic areas",value:taxonomy.valueChains.length},{label:"Community",value:community.length}].map((stat) => (
+            {[{label:"Research items",value:resources.length},{label:"Thematic areas",value:taxonomy.thematicAreas.length},{label:"Community",value:community.length}].map((stat) => (
               <div key={stat.label} className="px-4 py-7 text-center sm:px-8">
                 <div className="text-3xl font-bold text-primary-700">{stat.value}</div>
                 <div className="mt-1 text-sm text-gray-500">{stat.label}</div>
@@ -65,9 +65,9 @@ export default async function HomePage() {
               </div>
               <Link href="/thematic-areas" className="shrink-0 text-sm font-semibold text-primary-700 hover:text-primary-900">All areas →</Link>
             </div>
-            {taxonomy.valueChains.length > 0 ? (
+            {taxonomy.thematicAreas.length > 0 ? (
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {taxonomy.valueChains.map((area) => (
+                {taxonomy.thematicAreas.map((area) => (
                   <ThematicAreaCard
                     key={area.id}
                     area={area}

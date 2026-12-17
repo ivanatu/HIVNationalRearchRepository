@@ -29,9 +29,9 @@ export default async function ThematicAreasPage() {
         </section>
         <section className="min-h-screen bg-gray-50 py-10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            {taxonomy.valueChains.length > 0 ? (
+            {taxonomy.thematicAreas.length > 0 ? (
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {taxonomy.valueChains.map((area) => (
+                {taxonomy.thematicAreas.map((area) => (
                   <ThematicAreaCard
                     key={area.id}
                     area={area}

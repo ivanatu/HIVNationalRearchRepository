@@ -18,7 +18,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const taxonomy = await getTaxonomy();
-  const area = taxonomy.valueChains.find((item) => item.slug === slug);
+  const area = taxonomy.thematicAreas.find((item) => item.slug === slug);
   return {
     title: area ? `${area.name} Research` : "Thematic Area Not Found",
   };
@@ -33,7 +33,7 @@ export default async function ThematicAreaDetailPage({
     searchParams,
     getTaxonomy(),
   ]);
-  const area = taxonomy.valueChains.find((item) => item.slug === slug);
+  const area = taxonomy.thematicAreas.find((item) => item.slug === slug);
   if (!area) notFound();
 
   const [resources, communitys] = await Promise.all([

@@ -38,7 +38,7 @@ export default async function ResourceDetailPage({ params }: Props) {
       : Promise.resolve(null),
     getTaxonomy(),
   ]);
-  const thematicArea = taxonomy.valueChains.find((area) => area.slug === resource.thematicArea);
+  const thematicArea = taxonomy.thematicAreas.find((area) => area.slug === resource.thematicArea);
 
   return (
     <>

@@ -14,6 +14,12 @@ const TaxonomyItemSchema = new Schema(
       required: true,
       trim: true,
     },
+
+    description: {
+      type: String,
+      default: "",
+      trim: true,
+    },
   },
   {
     _id: true,
@@ -22,7 +28,7 @@ const TaxonomyItemSchema = new Schema(
 
 const TaxonomySchema = new Schema(
   {
-    valueChains: {
+    thematicAreas: {
       type: [TaxonomyItemSchema],
       default: [],
     },

@@ -11,7 +11,6 @@ const navItems = [
   { href: "/admin/communities", label: "Community", icon: "🤝" },
   { href: "/admin/resources", label: "Resources", icon: "📄" },
   { href: "/admin/submissions", label: "Submissions", icon: "📬" },
-  { href: "/admin/site-config", label: "Site Config", icon: "⚙️" },
   {
   label: "Reviewer Queue",
   href: "/admin/review",

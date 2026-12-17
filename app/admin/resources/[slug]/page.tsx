@@ -48,7 +48,7 @@ export default async function AdminResourcePage({
     getAllCommunities(),
   ]);
   const formOptions = {
-    thematicAreas: taxonomy.valueChains,
+    thematicAreas: taxonomy.thematicAreas,
     communitys,
     resourceTypes: taxonomy.resourceTypes.length
       ? taxonomy.resourceTypes.map((item) => item.name)

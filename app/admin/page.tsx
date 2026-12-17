@@ -51,7 +51,7 @@ export default async function AdminDashboard() {
             {[
               { label: "Add New Community", href: "/admin/communities/new", icon: "+" },
               { label: "Add New Resource", href: "/admin/resources/new", icon: "+" },
-              { label: "Edit Site Config", href: "/admin/site-config", icon: "⚙️" },
+              { label: "Manage Thematic Areas", href: "/admin/taxonomy", icon: "🏷️" },
             ].map((a) => (
               <Link key={a.label} href={a.href}
                 className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 hover:text-primary-700 hover:bg-primary-50 rounded-lg transition-colors">

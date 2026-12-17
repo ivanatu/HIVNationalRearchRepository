@@ -4,10 +4,11 @@ const taxonomyItemSchema = z.object({
   id: z.string().optional(),
   name: z.string().min(1),
   slug: z.string().min(1),
+  description: z.string().optional().default(""),
 });
 
 export const taxonomySchema = z.object({
-  valueChains: z.array(taxonomyItemSchema).default([]),
+  thematicAreas: z.array(taxonomyItemSchema).default([]),
 
   resourceTypes: z
     .array(taxonomyItemSchema)

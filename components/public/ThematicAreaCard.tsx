@@ -20,7 +20,7 @@ export default function ThematicAreaCard({
         {area.name}
       </h3>
       <p className="mt-2 text-sm leading-relaxed text-gray-500">
-        Browse HIV research resources classified under this thematic area.
+        {area.description || "Browse HIV research resources classified under this thematic area."}
       </p>
       {resourceCount !== undefined && (
         <p className="mt-4 text-xs font-semibold text-primary-700">

@@ -38,7 +38,7 @@ export async function GET(_req: NextRequest) {
   if (!taxonomy) {
     taxonomy = await Taxonomy.create({
       projectStatuses: [],
-      valueChains: [],
+      thematicAreas: [],
       communityTypes: [],
       resourceTypes: [],
       beneficiaryGroups: [],

@@ -6,7 +6,7 @@ import TaxonomyModel from "@/models/Taxonomy";
 import { Taxonomy } from "@/lib/types";
 
 const DEFAULT_TAXONOMY: Taxonomy = {
-  valueChains: [],
+  thematicAreas: [],
   resourceTypes: [],
   communityTypes: [],
   beneficiaryTags: [],
@@ -17,7 +17,7 @@ function mapTaxonomy(
 ): Taxonomy {
   if (!taxonomy) return DEFAULT_TAXONOMY;
 
-  const mapItems = (items: unknown): Taxonomy["valueChains"] =>
+  const mapItems = (items: unknown): Taxonomy["thematicAreas"] =>
     Array.isArray(items)
       ? items.map((item) => {
           const value = item as {
@@ -25,17 +25,19 @@ function mapTaxonomy(
             id?: string;
             name?: string;
             slug?: string;
+            description?: string;
           };
           return {
             id: value.id ?? value._id?.toString() ?? "",
             name: value.name ?? "",
             slug: value.slug ?? "",
+            description: value.description ?? "",
           };
         })
       : [];
 
   return {
-    valueChains: mapItems(taxonomy.valueChains),
+    thematicAreas: mapItems(taxonomy.thematicAreas ?? taxonomy.valueChains),
     resourceTypes: mapItems(taxonomy.resourceTypes),
     communityTypes: mapItems(taxonomy.communityTypes),
     beneficiaryTags: mapItems(taxonomy.beneficiaryTags),

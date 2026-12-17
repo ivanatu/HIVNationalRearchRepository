@@ -64,7 +64,7 @@ export default async function ResourcesPage({ searchParams }: PageProps) {
                       <label className="mb-1 block text-xs font-semibold text-gray-600">Thematic Area</label>
                       <select name="thematicArea" defaultValue={params.thematicArea ?? ""} className="form-input">
                         <option value="">All Thematic Areas</option>
-                        {taxonomy.valueChains.map((area) => <option key={area.id} value={area.slug}>{area.name}</option>)}
+                        {taxonomy.thematicAreas.map((area) => <option key={area.id} value={area.slug}>{area.name}</option>)}
                       </select>
                     </div>
                     <div>

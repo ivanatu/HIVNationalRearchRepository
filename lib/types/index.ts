@@ -4,11 +4,8 @@ export interface Coordinates { lat:number; lng:number }
 export interface Community { id:string; slug:string; name:string; type:string; summary:string; description:string; website:string; email:string; phone:string; logo:string; region:string; district:string; regions:string[]; districtCoverage:string[]; featured:boolean; published:boolean; updatedAt:string; createdBy?:string; updatedBy?:string }
 export interface Resource { id:string; slug:string; author:string; otherAuthors:string[]; title:string; otherTitles:string[]; dateOfIssue:string; publisher:string; placeOfPublication:string; citation:string; seriesReportNumbers:string[]; identifiers:ResourceIdentifier[]; type:string; subjectKeywords:string[]; abstract:string; sponsors:string[]; thematicArea:string; communityId:string; region:string; status:string; summary:string; description:string; fileUrl:string; externalUrl:string; publicationDate:string; featured:boolean; published:boolean; publishedBy?:string; publishedAt?:string; updatedAt:string; createdAt:string; createdBy?:string; workflowStatus:ResourceWorkflowStatus; submittedBy?:string; submittedAt?:string; reviewedBy?:string; reviewedAt?:string; approvedBy?:string; approvedAt?:string; rejectedBy?:string; rejectedAt?:string; rejectionReason:string; reviewNotes:string; workflowHistory:ResourceWorkflowHistoryItem[]; file?:ResourceFile }
 export interface ResourceIdentifier { type:ResourceIdentifierType; value:string }
-export interface TaxonomyItem { id:string; name:string; slug:string }
-export interface Taxonomy { valueChains:TaxonomyItem[]; resourceTypes:TaxonomyItem[]; communityTypes:TaxonomyItem[]; beneficiaryTags:TaxonomyItem[] }
-export interface HeroConfig { title:string; subtitle:string; ctaLabel:string; ctaUrl:string; backgroundImage:string }
-export interface StatsConfig { communities:number; resources:number; districts:number }
-export interface SiteConfig { hero:HeroConfig; stats:StatsConfig; featuredCommunityIds:string[]; featuredResourceIds:string[]; contactEmail:string; contactPhone:string; aboutSummary:string }
+export interface TaxonomyItem { id:string; name:string; slug:string; description?:string }
+export interface Taxonomy { thematicAreas:TaxonomyItem[]; resourceTypes:TaxonomyItem[]; communityTypes:TaxonomyItem[]; beneficiaryTags:TaxonomyItem[] }
 export interface CommunityFilters { search?:string; type?:string; region?:string; district?:string; featured?:boolean; published?:boolean }
 export interface ResourceFilters { search?:string; author?:string; type?:string; thematicArea?:string; communityId?:string; region?:string; status?:string; featured?:boolean; published?:boolean }
 export type ResourceWorkflowStatus='DRAFT'|'SUBMITTED'|'UNDER_REVIEW'|'APPROVED'|'REJECTED'|'PUBLISHED';

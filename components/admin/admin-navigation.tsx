@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LayoutDashboard, Handshake, FileText, Inbox, Tags, Settings, Users, ClipboardCheck } from "lucide-react";
+import { LayoutDashboard, Handshake, FileText, Inbox, Tags, Users, ClipboardCheck } from "lucide-react";
 import type { UserRole } from "@/models/User";
 
 const items = [
@@ -9,7 +9,6 @@ const items = [
   ["Submissions", "/admin/submissions", Inbox, ["SUPER_ADMIN","ADMIN","REVIEWER"]],
   ["Reviewer Queue", "/admin/review", ClipboardCheck, ["SUPER_ADMIN","ADMIN","REVIEWER"]],
   ["Taxonomy", "/admin/taxonomy", Tags, ["SUPER_ADMIN","ADMIN"]],
-  ["Site configuration", "/admin/site-config", Settings, ["SUPER_ADMIN","ADMIN"]],
   ["Users", "/admin/users", Users, ["SUPER_ADMIN","ADMIN"]],
 ] as const;
 
