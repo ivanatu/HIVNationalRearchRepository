@@ -27,7 +27,6 @@ async function run() {
     "Resource",
     "Submission",
     "Taxonomy",
-    "SiteConfig",
   ];
 
   const registeredModels =

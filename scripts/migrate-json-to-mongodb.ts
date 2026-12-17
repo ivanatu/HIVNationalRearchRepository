@@ -9,7 +9,6 @@ import Community from "../models/Community";
 import Resource from "../models/Resource";
 import Submission from "../models/Submission";
 import Taxonomy from "../models/Taxonomy";
-import SiteConfig from "../models/SiteConfig";
 
 type RecordValue = { [key: string]: unknown };
 
@@ -27,20 +26,19 @@ async function readFolder(folder: string): Promise<RecordValue[]> {
   }
 }
 
-async function readJson(file: string): Promise<any> {
-  try { return JSON.parse(await fs.readFile(path.join(process.cwd(), "data", file), "utf8")); } catch { return null; }
+async function readJson(file: string): Promise<RecordValue | null> {
+  try { return JSON.parse(await fs.readFile(path.join(process.cwd(), "data", file), "utf8")) as RecordValue; } catch { return null; }
 }
 
 (async () => {
   await connectDB();
   console.log("Connected to MongoDB");
 
-  const [communities, resources, submissions, taxonomy, siteConfig] = await Promise.all([
+  const [communities, resources, submissions, taxonomy] = await Promise.all([
     readFolder("communities"),
     readFolder("resources"),
     readFolder("submissions"),
     readJson(path.join("taxonomy", "taxonomy.json")),
-    readJson(path.join("site", "config.json")),
   ]);
 
   if (process.argv.includes("--clear")) {
@@ -49,7 +47,6 @@ async function readJson(file: string): Promise<any> {
       Resource.deleteMany({}),
       Submission.deleteMany({}),
       Taxonomy.deleteMany({}),
-      SiteConfig.deleteMany({}),
     ]);
   }
 
@@ -57,7 +54,6 @@ async function readJson(file: string): Promise<any> {
   if (resources.length) await Resource.insertMany(resources, { ordered: false });
   if (submissions.length) await Submission.insertMany(submissions, { ordered: false });
   if (taxonomy) await Taxonomy.findOneAndUpdate({}, taxonomy, { upsert: true, returnDocument: "after" });
-  if (siteConfig) await SiteConfig.findOneAndUpdate({}, siteConfig, { upsert: true, returnDocument: "after" });
 
   console.log(`Migrated ${communities.length} communities, ${resources.length} resources`);
   await mongoose.disconnect();

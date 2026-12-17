@@ -11,8 +11,8 @@ dotenv.config({ path: path.join(process.cwd(), ".env.local") });
 async function run() {
   await connectDB();
 
-  const taxonomy = await Taxonomy.findOne().select("valueChains resourceTypes").lean();
-  if (!taxonomy?.valueChains?.length) {
+  const taxonomy = await Taxonomy.findOne().select("thematicAreas resourceTypes").lean();
+  if (!taxonomy?.thematicAreas?.length) {
     throw new Error("Cannot migrate resources: no thematic areas are configured in MongoDB.");
   }
 
@@ -122,7 +122,7 @@ async function run() {
     updatedResources: result.modifiedCount,
     remainingResourcesMissingMetadataFields: missingFields,
     resourcesNeedingHumanClassification: missingClassification,
-    configuredThematicAreas: taxonomy.valueChains.length,
+    configuredThematicAreas: taxonomy.thematicAreas.length,
     configuredResourceTypes: taxonomy.resourceTypes?.length ?? 0,
     totalResources: total,
   }, null, 2));

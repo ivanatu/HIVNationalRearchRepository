@@ -37,7 +37,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## MongoDB data
 
-The application reads and writes research records, contributors, taxonomy, submissions, and site configuration in MongoDB. Configure `MONGODB_URI` in `.env.local` before starting the application.
+The application reads and writes research records, contributors, taxonomy, and submissions in MongoDB. Configure `MONGODB_URI` in `.env.local` before starting the application.
 
 To import the JSON seed data into MongoDB, run:
 
@@ -50,6 +50,14 @@ To import only the taxonomy and geographic lookup JSON files, run:
 ```bash
 npm run migrate:data -- --taxonomy-only
 ```
+
+To migrate existing taxonomy records from the legacy `valueChains` field to `thematicAreas`, run:
+
+```bash
+npm run migrate:thematic-areas
+```
+
+Admins and super admins can then manage thematic areas and their descriptions under Admin → Taxonomy.
 
 The optional `--clear` flag deletes the migrated content collections before importing. Use it only when you intend to replace existing content.
 

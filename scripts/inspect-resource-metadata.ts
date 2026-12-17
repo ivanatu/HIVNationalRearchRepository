@@ -25,7 +25,7 @@ async function run() {
     Community.countDocuments(),
   ]);
   console.log(JSON.stringify({
-    thematicAreas: taxonomy?.valueChains ?? [],
+    thematicAreas: taxonomy?.thematicAreas ?? taxonomy?.valueChains ?? [],
     projectStatuses: taxonomy?.projectStatuses ?? [],
     resourceTypes: taxonomy?.resourceTypes ?? [],
     totalResources,
