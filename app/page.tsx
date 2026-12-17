@@ -8,6 +8,8 @@ import { getTaxonomy } from "@/lib/data/taxonomy";
 import ThematicAreaCard from "@/components/public/ThematicAreaCard";
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Uganda HIV Research Repository",
   description: "Discover HIV research, policy, programme evidence and datasets from Uganda.",

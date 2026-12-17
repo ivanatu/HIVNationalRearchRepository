@@ -5,6 +5,8 @@ import ThematicAreaCard from "@/components/public/ThematicAreaCard";
 import { getTaxonomy } from "@/lib/data/taxonomy";
 import { getPublishedResources } from "@/lib/data/resources";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "HIV Research Thematic Areas",
   description: "Browse Uganda HIV research resources by national thematic area.",

@@ -4,6 +4,8 @@ import Footer from "@/components/public/Footer";
 import type { Metadata } from "next";
 import { getTaxonomy } from "@/lib/data/taxonomy";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "About the National HIV and AIDS Research Database",
   description: "Concept and implementation plan for Uganda's national HIV and AIDS research database.",
