@@ -22,6 +22,7 @@ export function canAssignRole(
     return [
       "EDITOR",
       "REVIEWER",
+      "SUBMITTER",
     ].includes(targetRole);
   }
 
@@ -60,6 +61,7 @@ export function canManageUser(
     return [
       "EDITOR",
       "REVIEWER",
+      "SUBMITTER",
     ].includes(targetRole);
   }
 

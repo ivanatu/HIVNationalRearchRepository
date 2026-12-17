@@ -1,10 +1,17 @@
 import { getSiteConfig } from "@/lib/data/site-config";
 import type { Metadata } from "next";
 import { Settings, Image, BarChart3, Info } from "lucide-react";
+import { requireRole } from "@/lib/permissions";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = { title: "Site Configuration" };
 
 export default async function AdminSiteConfigPage() {
+  try {
+    await requireRole(["SUPER_ADMIN", "ADMIN"]);
+  } catch {
+    redirect("/unauthorized");
+  }
   const config = await getSiteConfig();
 
   return (

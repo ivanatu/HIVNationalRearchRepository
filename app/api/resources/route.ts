@@ -61,8 +61,25 @@ function parsePublicationDate(
 
 export const GET =
   withApiHandler(async () => {
-    const resources =
+    const session =
+      await requireRole([
+        "SUPER_ADMIN",
+        "ADMIN",
+        "EDITOR",
+        "REVIEWER",
+        "SUBMITTER",
+      ]);
+
+    let resources =
       await getAllResources();
+
+    if (session.user.role === "SUBMITTER") {
+      resources = resources.filter(
+        (resource) =>
+          resource.createdBy === session.user.id ||
+          resource.submittedBy === session.user.id
+      );
+    }
 
     return Response.json({
       data: resources,
@@ -83,6 +100,7 @@ export const POST =
           "SUPER_ADMIN",
           "ADMIN",
           "EDITOR",
+          "SUBMITTER",
         ]);
 
       await connectDB();
@@ -139,6 +157,7 @@ export const POST =
           ...validated,
           ...relations,
           slug,
+          createdBy: session.user.id,
 
           published: false,
           workflowStatus: "DRAFT",

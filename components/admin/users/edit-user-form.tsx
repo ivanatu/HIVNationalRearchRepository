@@ -58,10 +58,12 @@ export function EditUserForm({
             "ADMIN",
             "EDITOR",
             "REVIEWER",
+            "SUBMITTER",
           ]
         : [
             "EDITOR",
             "REVIEWER",
+            "SUBMITTER",
           ];
 
   const editingSelf =

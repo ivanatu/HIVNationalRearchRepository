@@ -346,6 +346,13 @@ submittedBy: {
   default: null,
 },
 
+createdBy: {
+  type: Schema.Types.ObjectId,
+  ref: MODEL_NAMES.USER,
+  default: null,
+  index: true,
+},
+
 submittedAt: {
   type: Date,
   default: null,

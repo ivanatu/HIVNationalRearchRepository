@@ -98,6 +98,7 @@ export const PUT =
           "SUPER_ADMIN",
           "ADMIN",
           "EDITOR",
+          "SUBMITTER",
         ]);
 
       await connectDB();
@@ -113,6 +114,26 @@ export const PUT =
       if (!existing) {
         throw new NotFoundError(
           "Resource not found"
+        );
+      }
+
+      if (
+        session.user.role === "SUBMITTER" &&
+        existing.createdBy?.toString() !== session.user.id &&
+        existing.submittedBy?.toString() !== session.user.id
+      ) {
+        throw new ForbiddenError(
+          "You can only edit resources created by you."
+        );
+      }
+
+      if (
+        session.user.role === "SUBMITTER" &&
+        (existing.published ||
+          existing.workflowStatus === "PUBLISHED")
+      ) {
+        throw new ForbiddenError(
+          "Published resources cannot be edited."
         );
       }
 
@@ -280,7 +301,7 @@ export const DELETE =
           "ADMIN",
           "EDITOR",
           "REVIEWER",
-          // "SUBMITTER",
+          "SUBMITTER",
         ]);
 
       await connectDB();
@@ -296,6 +317,16 @@ export const DELETE =
       if (!existing) {
         throw new NotFoundError(
           "Resource not found."
+        );
+      }
+
+      if (
+        session.user.role === "SUBMITTER" &&
+        (existing.published ||
+          existing.workflowStatus === "PUBLISHED")
+      ) {
+        throw new ForbiddenError(
+          "Published resources cannot be deleted."
         );
       }
 

@@ -35,6 +35,7 @@ export const POST =
           "ADMIN",
           "EDITOR",
           "REVIEWER",
+          "SUBMITTER",
           // "SUBMITTER",
         ]);
 

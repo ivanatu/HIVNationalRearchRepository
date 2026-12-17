@@ -35,6 +35,7 @@ import {
 } from "@/lib/data/resources";
 
 import { logAudit } from "@/lib/audit";
+import { ForbiddenError } from "@/lib/api/errors";
 
 type RouteContext = {
     params: Promise<{
@@ -54,7 +55,7 @@ export const POST =
                     "ADMIN",
                     "EDITOR",
                     "REVIEWER",
-                    // "SUBMITTER",
+                    "SUBMITTER",
                 ]);
 
             await connectDB();
@@ -70,6 +71,26 @@ export const POST =
             if (!resource) {
                 throw new NotFoundError(
                     "Resource not found"
+                );
+            }
+
+            if (
+                session.user.role === "SUBMITTER" &&
+                resource.createdBy?.toString() !== session.user.id &&
+                resource.submittedBy?.toString() !== session.user.id
+            ) {
+                throw new ForbiddenError(
+                    "You can only submit resources created by you."
+                );
+            }
+
+            if (
+                session.user.role === "SUBMITTER" &&
+                (resource.published ||
+                    resource.workflowStatus === "PUBLISHED")
+            ) {
+                throw new ForbiddenError(
+                    "Published resources cannot be modified."
                 );
             }
 

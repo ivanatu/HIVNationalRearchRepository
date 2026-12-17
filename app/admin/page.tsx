@@ -2,11 +2,18 @@ import { getAllCommunities } from "@/lib/data/communities";
 import { getAllResources } from "@/lib/data/resources";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { requireSession } from "@/lib/permissions";
+import { redirect } from "next/navigation";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function AdminDashboard() {
+  const session = await requireSession();
+  if (session.user.role === "SUBMITTER") {
+    redirect("/admin/resources");
+  }
+
   const [communities, resources] = await Promise.all([
     getAllCommunities(),
     getAllResources(),

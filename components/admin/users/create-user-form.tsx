@@ -30,7 +30,7 @@ const initialForm = {
   name: "",
   email: "",
   password: "",
-  role: "EDITOR" as UserRole,
+  role: "SUBMITTER" as UserRole,
   active: true,
 };
 
@@ -57,10 +57,12 @@ export function CreateUserForm({
             "ADMIN",
             "EDITOR",
             "REVIEWER",
+            "SUBMITTER",
           ]
         : [
             "EDITOR",
             "REVIEWER",
+            "SUBMITTER",
           ];
 
   async function handleSubmit(

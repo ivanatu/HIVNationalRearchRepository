@@ -5,7 +5,7 @@ import type { UserRole } from "@/models/User";
 const items = [
   ["Dashboard", "/admin", LayoutDashboard, ["SUPER_ADMIN","ADMIN","EDITOR","REVIEWER"]],
   ["Community", "/admin/communities", Handshake, ["SUPER_ADMIN","ADMIN","EDITOR"]],
-  ["Resources", "/admin/resources", FileText, ["SUPER_ADMIN","ADMIN","EDITOR"]],
+  ["Resources", "/admin/resources", FileText, ["SUPER_ADMIN","ADMIN","EDITOR","SUBMITTER"]],
   ["Submissions", "/admin/submissions", Inbox, ["SUPER_ADMIN","ADMIN","REVIEWER"]],
   ["Reviewer Queue", "/admin/review", ClipboardCheck, ["SUPER_ADMIN","ADMIN","REVIEWER"]],
   ["Taxonomy", "/admin/taxonomy", Tags, ["SUPER_ADMIN","ADMIN"]],

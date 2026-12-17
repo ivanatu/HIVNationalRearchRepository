@@ -45,7 +45,7 @@ export const POST = withApiHandler(
         validated.password,
         12
       ),
-      role: "REVIEWER",
+      role: "SUBMITTER",
       active: true,
       authProviders: ["credentials"],
       emailVerifiedAt: null,

@@ -140,13 +140,17 @@ export default function AdminResourceForm({
     useSession();
 
 const canEditResource =
-  elevatedRoles.includes(
-    session?.user?.role ?? ""
-  ) ||
-  editableStatuses.includes(
-    resource.workflowStatus ??
-      "DRAFT"
-  );
+  (session?.user?.role === "SUBMITTER"
+    ? !resource.published &&
+      editableStatuses.includes(
+        resource.workflowStatus ?? "DRAFT"
+      )
+    : elevatedRoles.includes(
+        session?.user?.role ?? ""
+      ) ||
+      editableStatuses.includes(
+        resource.workflowStatus ?? "DRAFT"
+      ));
 
   const [form, setForm] =
     useState<Partial<Resource>>({
@@ -249,6 +253,14 @@ const canEditResource =
     event: FormEvent<HTMLFormElement>
   ) {
     event.preventDefault();
+
+    if (!isNew && !canEditResource) {
+      setMessage({
+        type: "error",
+        text: "Published resources cannot be edited.",
+      });
+      return;
+    }
 
     setSaving(true);
     setMessage(null);
@@ -462,6 +474,15 @@ const canEditResource =
             }`}
           >
             {message.type === "success" ? "✓" : "✗"} {message.text}
+          </div>
+        )}
+
+        {!isNew && !canEditResource && (
+          <div
+            role="alert"
+            className="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800"
+          >
+            This resource is published or is not available for editing.
           </div>
         )}
 
@@ -898,7 +919,7 @@ const canEditResource =
               )}
               <button
                 type="submit"
-                disabled={saving || deleting}
+                disabled={saving || deleting || (!isNew && !canEditResource)}
                 className="w-full rounded-lg bg-primary-700 py-2.5 text-sm font-bold text-white transition-colors hover:bg-primary-800 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {saving
@@ -929,7 +950,7 @@ const canEditResource =
               {!isNew && resource.slug && (
                 <button
                   type="button"
-                  disabled={deleting || saving}
+                  disabled={deleting || saving || !canEditResource}
                   onClick={handleDelete}
                   className="w-full rounded-lg border border-red-100 py-2 text-sm font-medium text-red-500 transition-colors hover:border-red-300 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
                 >

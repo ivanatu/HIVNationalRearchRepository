@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Submission } from "@/lib/types";
 import { Inbox, MailCheck, MailX, PauseCircle, Eye } from "lucide-react";
+import { requireRole } from "@/lib/permissions";
 
 export const metadata: Metadata = { title: "Submissions Inbox" };
 
@@ -28,6 +29,7 @@ function formatDate(iso: string) {
 }
 
 export default async function AdminSubmissionsPage() {
+  await requireRole(["SUPER_ADMIN", "ADMIN", "REVIEWER"]);
   const submissions = await getAllSubmissions();
   const newCount = submissions.filter((s) => s.status === "new").length;
 

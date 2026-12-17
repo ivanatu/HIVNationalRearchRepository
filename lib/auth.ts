@@ -29,16 +29,12 @@ function isAllowedRole(
     "ADMIN",
     "EDITOR",
     "REVIEWER",
+    "SUBMITTER",
   ].includes(String(role));
 }
 
 function getGoogleDefaultRole(): UserRole {
-  const configuredRole =
-    process.env.GOOGLE_DEFAULT_ROLE;
-
-  return isAllowedRole(configuredRole)
-    ? configuredRole
-    : "REVIEWER";
+  return "SUBMITTER";
 }
 
 function googleAutoApproveEnabled() {
@@ -347,7 +343,7 @@ export const authOptions: NextAuthOptions = {
             user as NextAuthUser & {
               role?: UserRole;
             }
-          ).role ?? "REVIEWER";
+          ).role ?? "SUBMITTER";
 
         token.active =
           (
@@ -406,7 +402,7 @@ export const authOptions: NextAuthOptions = {
         session.user.role =
           isAllowedRole(token.role)
             ? token.role
-            : "REVIEWER";
+            : "SUBMITTER";
 
         session.user.active =
           token.active !== false;

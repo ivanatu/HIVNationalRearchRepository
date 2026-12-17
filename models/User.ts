@@ -8,6 +8,7 @@ export const USER_ROLES = [
   "ADMIN",
   "EDITOR",
   "REVIEWER",
+  "SUBMITTER",
 ] as const;
 
 export type UserRole =

@@ -6,6 +6,7 @@ export const userRoleSchema =
     "ADMIN",
     "EDITOR",
     "REVIEWER",
+    "SUBMITTER",
   ]);
 
 export const passwordSchema =

@@ -1,11 +1,21 @@
 import { getAllResources } from "@/lib/data/resources";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { requireSession } from "@/lib/permissions";
 
 export const metadata: Metadata = { title: "Manage Resources" };
 
 export default async function AdminResourcesPage() {
-  const items = await getAllResources();
+  const session = await requireSession();
+  let items = await getAllResources();
+
+  if (session.user.role === "SUBMITTER") {
+    items = items.filter(
+      (resource) =>
+        resource.createdBy === session.user.id ||
+        resource.submittedBy === session.user.id
+    );
+  }
   const sorted = [...items].sort((a, b) => a.title.localeCompare(b.title));
 
   return (
@@ -16,7 +26,7 @@ export default async function AdminResourcesPage() {
           <p className="text-sm text-gray-500 mt-0.5">{items.length} total · {items.filter(r => r.published).length} published</p>
         </div>
         <Link href="/admin/resources/new" className="inline-flex items-center gap-2 px-4 py-2 bg-primary-700 text-white text-sm font-semibold rounded-lg hover:bg-primary-800 transition-colors">
-          + New Resource
+          + Add Resource
         </Link>
       </div>
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">

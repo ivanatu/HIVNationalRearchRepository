@@ -7,6 +7,7 @@ import {
 
 import {
   NotFoundError,
+  ForbiddenError,
 } from "@/lib/api/errors";
 
 import {
@@ -51,7 +52,7 @@ export const POST =
           "ADMIN",
           "EDITOR",
           "REVIEWER",
-          // "SUBMITTER",
+          "SUBMITTER",
         ]);
 
       await connectDB();
@@ -67,6 +68,26 @@ export const POST =
       if (!resource) {
         throw new NotFoundError(
           "Resource not found"
+        );
+      }
+
+      if (
+        session.user.role === "SUBMITTER" &&
+        resource.createdBy?.toString() !== session.user.id &&
+        resource.submittedBy?.toString() !== session.user.id
+      ) {
+        throw new ForbiddenError(
+          "You can only modify resources created by you."
+        );
+      }
+
+      if (
+        session.user.role === "SUBMITTER" &&
+        (resource.published ||
+          resource.workflowStatus === "PUBLISHED")
+      ) {
+        throw new ForbiddenError(
+          "Published resources cannot be modified."
         );
       }
 

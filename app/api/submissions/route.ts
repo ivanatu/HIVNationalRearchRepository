@@ -138,6 +138,7 @@ import { createdResponse } from "@/lib/api/responses";
 
 export const GET =
   withApiHandler(async () => {
+    await requireRole(["SUPER_ADMIN", "ADMIN", "REVIEWER"]);
     const resources =
       await getAllSubmissions();
 

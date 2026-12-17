@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 
 import AdminResourceForm from "@/components/admin/AdminResourceForm";
 
@@ -9,6 +8,8 @@ import {
 } from "@/lib/data/resources";
 import { getTaxonomy } from "@/lib/data/taxonomy";
 import { getAllCommunities } from "@/lib/data/communities";
+import { requireSession } from "@/lib/permissions";
+import { notFound, redirect } from "next/navigation";
 
 interface AdminResourcePageProps {
   params: Promise<{
@@ -41,6 +42,7 @@ export default async function AdminResourcePage({
   params,
 }: AdminResourcePageProps) {
   const { slug } = await params;
+  const session = await requireSession();
   const [taxonomy, communitys] = await Promise.all([
     getTaxonomy(),
     getAllCommunities(),
@@ -96,6 +98,14 @@ export default async function AdminResourcePage({
 
   if (!resource) {
     notFound();
+  }
+
+  if (
+    session.user.role === "SUBMITTER" &&
+    resource.createdBy !== session.user.id &&
+    resource.submittedBy !== session.user.id
+  ) {
+    redirect("/admin/resources");
   }
 
   return (

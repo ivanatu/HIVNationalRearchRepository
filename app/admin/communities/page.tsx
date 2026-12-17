@@ -2,10 +2,17 @@ import { getAllCommunities } from "@/lib/data/communities";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Handshake, Plus, ExternalLink, Pencil, MapPin } from "lucide-react";
+import { requireRole } from "@/lib/permissions";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = { title: "Manage Community" };
 
 export default async function AdminCommunitiesPage() {
+  try {
+    await requireRole(["SUPER_ADMIN", "ADMIN", "EDITOR"]);
+  } catch {
+    redirect("/unauthorized");
+  }
   const items = await getAllCommunities();
   const sorted = [...items].sort((a, b) => a.name.localeCompare(b.name));
   const published = items.filter(p => p.published).length;

@@ -92,6 +92,7 @@ type ResourceDatabaseObject = {
   createdAt?: Date | string;
   updatedAt?: Date | string;
   workflowStatus?: ResourceWorkflowStatus;
+  createdBy?: unknown;
 
   submittedBy?: unknown;
   submittedAt?: Date | string | null;
@@ -347,6 +348,11 @@ function mapResource(
       (resource.published
         ? "PUBLISHED"
         : "DRAFT"),
+
+    createdBy:
+      optionalReferenceToString(
+        resource.createdBy
+      ),
 
     submittedBy:
       optionalReferenceToString(
