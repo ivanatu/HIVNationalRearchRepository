@@ -46,7 +46,7 @@ export const POST = withApiHandler(
         },
       },
       {
-        new: true,
+        returnDocument: "after",
       }
     );
 

@@ -65,7 +65,7 @@ async function run() {
       },
       {
         upsert: true,
-        new: true,
+        returnDocument: "after",
         runValidators: true,
       }
     );
