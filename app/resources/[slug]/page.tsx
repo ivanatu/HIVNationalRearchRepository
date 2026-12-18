@@ -207,7 +207,8 @@ export default async function ResourceDetailPage({ params }: Props) {
                     {uploadedFiles.map((file) => (
                       <a
                         key={file.key}
-                        href={file.url}
+                        // href={file.url}
+                        href={`/api/resources/${resource.slug}/file?key=${encodeURIComponent(file.key)}`}
                         download={file.originalName}
                         className="block w-full rounded-lg border border-primary-700 px-3 py-2.5 text-center text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-50"
                       >

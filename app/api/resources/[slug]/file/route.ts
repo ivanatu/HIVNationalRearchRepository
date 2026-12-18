@@ -44,6 +44,9 @@ import {
   RESOURCE_FILE_TYPES,
 } from "@/lib/resource-constants";
 
+import { requireSession } from "@/lib/permissions";
+import { createSignedFileUrl } from "@/lib/storage/signed-url";
+
 type RouteContext = {
   params: Promise<{
     slug: string;
@@ -347,3 +350,83 @@ export const DELETE =
       );
     }
   );
+
+
+export const GET = withApiHandler(
+  async (
+    request: Request,
+    context: RouteContext
+  ) => {
+    const { slug } = await context.params;
+
+    const { searchParams } = new URL(request.url);
+    const key = searchParams.get("key");
+
+    if (!key) {
+      throw new ValidationError(
+        "A file key is required"
+      );
+    }
+
+    await connectDB();
+
+    const resource = await ResourceModel.findOne({
+      slug,
+    });
+
+    if (!resource) {
+      throw new NotFoundError(
+        "Resource not found"
+      );
+    }
+
+    // Only allow files belonging to this resource.
+    const file =
+      [
+        ...(resource.file ? [resource.file] : []),
+        ...(resource.files ?? []),
+      ].find((item) => item.key === key);
+
+    if (!file) {
+      throw new NotFoundError(
+        "File not found"
+      );
+    }
+
+    // Published resources can be downloaded publicly.
+    if (!resource.published) {
+      const session = await requireSession();
+
+      if (!canManageResource(resource, session.user)) {
+        throw new ForbiddenError(
+          "You are not authorized to access this file"
+        );
+      }
+    }
+
+    // Generate a temporary signed URL for R2.
+    if (file.storageDriver === "s3") {
+      const signedUrl = await createSignedFileUrl(
+        file.key,
+        900
+      );
+
+      return Response.redirect(signedUrl, 302);
+    }
+
+    // Support legacy local uploads.
+    if (
+      file.storageDriver === "local" &&
+      file.url.startsWith("/uploads/")
+    ) {
+      return Response.redirect(
+        new URL(file.url, request.url),
+        302
+      );
+    }
+
+    throw new NotFoundError(
+      "This file is not available"
+    );
+  }
+);

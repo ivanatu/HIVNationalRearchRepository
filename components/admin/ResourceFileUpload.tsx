@@ -393,7 +393,8 @@ export default function ResourceFileUpload({
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
             <a
-              href={attachment.url}
+              //href={attachment.url}
+              href={`/api/resources/${resourceSlug}/file?key=${encodeURIComponent(attachment.key)}`}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50"
