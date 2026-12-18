@@ -15,7 +15,8 @@ const typeConfig: Record<string, { color: string; icon: string }> = {
 
 export default function ResourceCard({ resource }: { resource: Resource }) {
   const cfg = typeConfig[resource.type] ?? { color: "bg-gray-50 text-gray-700 border-gray-200", icon: "📄" };
-  const hasLink = !!(resource.fileUrl || resource.externalUrl);
+  const hasFiles = Boolean(resource.file || resource.files?.length || resource.fileUrl);
+  const hasLink = hasFiles || Boolean(resource.externalUrl);
 
   return (
     <Link
@@ -48,8 +49,8 @@ export default function ResourceCard({ resource }: { resource: Resource }) {
       {/* CTA */}
       {hasLink && (
         <div className="flex items-center gap-1.5 px-4 pb-4 text-xs font-semibold text-primary-700 group-hover:text-primary-800 transition-colors">
-          <span>{resource.fileUrl ? "⬇" : "↗"}</span>
-          <span>{resource.fileUrl ? "Download File" : "View Resource"}</span>
+          <span>{hasFiles ? "⬇" : "↗"}</span>
+          <span>{hasFiles ? "Download File" : "View Resource"}</span>
         </div>
       )}
     </Link>

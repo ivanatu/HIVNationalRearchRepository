@@ -297,6 +297,11 @@ const resourceSchema = new Schema(
         default: null,
     },
 
+    files: {
+      type: [resourceFileSchema],
+      default: [],
+    },
+
     fileUrl: {
       type: String,
       default: "",

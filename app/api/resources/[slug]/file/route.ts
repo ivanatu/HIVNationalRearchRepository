@@ -133,7 +133,7 @@ export const POST =
         )
       ) {
         throw new ForbiddenError(
-          "You cannot replace the file attached to this resource."
+          "You cannot add files to this resource."
         );
       }
 
@@ -173,16 +173,13 @@ export const POST =
         );
       }
 
-      const previousFileKey =
-        resource.file?.key;
-
       const storedFile =
         await saveFile(
           uploadedFile,
           `resources/${resource.slug}`
         );
 
-      resource.file = {
+      resource.files.push({
         ...storedFile,
         fileType,
 
@@ -191,10 +188,7 @@ export const POST =
 
         uploadedAt:
           new Date(),
-      };
-
-      resource.fileUrl =
-        storedFile.url;
+      });
 
       resource.updatedBy =
         session.user.id;
@@ -210,7 +204,7 @@ export const POST =
             resource.workflowStatus,
 
           note:
-            `Uploaded file: ${uploadedFile.name}`,
+            `Added file: ${uploadedFile.name}`,
 
           actor:
             session.user,
@@ -218,21 +212,6 @@ export const POST =
       );
 
       await resource.save();
-
-      if (
-        previousFileKey &&
-        previousFileKey !==
-          storedFile.key
-      ) {
-        await deleteFile(
-          previousFileKey
-        ).catch((error) => {
-          console.error(
-            "Failed to delete previous resource file:",
-            error
-          );
-        });
-      }
 
       const updatedResource =
         await getResourceBySlug(
@@ -252,7 +231,7 @@ export const POST =
 export const DELETE =
   withApiHandler(
     async (
-      _request: Request,
+      request: Request,
       context: RouteContext
     ) => {
       const session =
@@ -291,8 +270,10 @@ export const DELETE =
         );
       }
 
+      const requestedKey =
+        new URL(request.url).searchParams.get("key");
       const fileKey =
-        resource.file?.key;
+        requestedKey ?? resource.file?.key;
 
       if (!fileKey) {
         return successResponse(
@@ -306,10 +287,22 @@ export const DELETE =
         );
       }
 
-      resource.file =
-        undefined;
+      const fileIndex = resource.files.findIndex(
+        (file: { key: string }) => file.key === fileKey
+      );
+      const removingLegacyFile =
+        resource.file?.key === fileKey;
 
-      resource.fileUrl = "";
+      if (fileIndex >= 0) {
+        resource.files.splice(fileIndex, 1);
+      } else if (removingLegacyFile) {
+        resource.file = undefined;
+        resource.fileUrl = "";
+      } else {
+        throw new NotFoundError(
+          "The requested resource file was not found."
+        );
+      }
 
       resource.updatedBy =
         session.user.id;
@@ -325,7 +318,7 @@ export const DELETE =
             resource.workflowStatus,
 
           note:
-            "Removed the attached resource file.",
+            `Removed resource file: ${fileKey}`,
 
           actor:
             session.user,

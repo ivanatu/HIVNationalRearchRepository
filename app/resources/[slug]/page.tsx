@@ -39,6 +39,10 @@ export default async function ResourceDetailPage({ params }: Props) {
     getTaxonomy(),
   ]);
   const thematicArea = taxonomy.thematicAreas.find((area) => area.slug === resource.thematicArea);
+  const uploadedFiles = [
+    ...(resource.file ? [resource.file] : []),
+    ...(resource.files ?? []),
+  ];
 
   return (
     <>
@@ -200,22 +204,38 @@ export default async function ResourceDetailPage({ params }: Props) {
 
                   {/* Download / External link */}
                   <div className="mt-5 space-y-2">
-                    {resource.fileUrl && (
-                      <a href={resource.fileUrl} target="_blank" rel="noopener noreferrer"
-                        className="block w-full text-center py-2.5 bg-primary-700 text-white font-semibold rounded-lg hover:bg-primary-800 transition-colors text-sm">
-                        📄 Download Resource
+                    {uploadedFiles.map((file) => (
+                      <a
+                        key={file.key}
+                        href={file.url}
+                        download={file.originalName}
+                        className="block w-full rounded-lg border border-primary-700 px-3 py-2.5 text-center text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-50"
+                      >
+                        ↓ Download {file.originalName}
+                        <span className="mt-1 block text-xs font-normal">
+                          {file.fileType} · {file.mimeType}
+                        </span>
                       </a>
-                    )}
-                    {resource.file?.fileType && (
-                      <p className="text-center text-xs text-gray-500">{resource.file.fileType}</p>
-                    )}
+                    ))}
+                    {resource.fileUrl &&
+                      !uploadedFiles.some((file) => file.url === resource.fileUrl) && (
+                        <a
+                          href={resource.fileUrl}
+                          download
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block w-full rounded-lg bg-primary-700 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-primary-800"
+                        >
+                          📄 Download Resource
+                        </a>
+                      )}
                     {resource.externalUrl && (
                       <a href={resource.externalUrl} target="_blank" rel="noopener noreferrer"
                         className="block w-full text-center py-2.5 border border-primary-700 text-primary-700 font-semibold rounded-lg hover:bg-primary-50 transition-colors text-sm">
                         🔗 View Online
                       </a>
                     )}
-                    {!resource.fileUrl && !resource.externalUrl && (
+                    {!uploadedFiles.length && !resource.fileUrl && !resource.externalUrl && (
                       <p className="text-xs text-gray-400 text-center">No download link available for this resource.</p>
                     )}
                   </div>

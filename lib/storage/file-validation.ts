@@ -27,6 +27,20 @@ const ALLOWED_MIME_TYPES =
     "image/jpeg",
     "image/png",
     "image/webp",
+
+    "audio/mpeg",
+    "audio/mp3",
+    "audio/wav",
+    "audio/x-wav",
+    "audio/wave",
+    "audio/ogg",
+    "audio/mp4",
+    "audio/aac",
+    "video/mp4",
+    "video/webm",
+    "video/quicktime",
+    "video/x-msvideo",
+    "video/mpeg",
   ]);
 
 const ALLOWED_EXTENSIONS =
@@ -44,6 +58,17 @@ const ALLOWED_EXTENSIONS =
     ".jpeg",
     ".png",
     ".webp",
+    ".mp3",
+    ".wav",
+    ".ogg",
+    ".m4a",
+    ".aac",
+    ".mp4",
+    ".webm",
+    ".mov",
+    ".avi",
+    ".mpeg",
+    ".mpg",
   ]);
 
 export interface FileValidationResult {

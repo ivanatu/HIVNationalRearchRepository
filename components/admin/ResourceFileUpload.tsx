@@ -30,6 +30,7 @@ import {
 interface ResourceFileUploadProps {
   resourceSlug: string;
   file?: ResourceFile;
+  files?: ResourceFile[];
   disabled?: boolean;
 }
 
@@ -107,6 +108,7 @@ function getResponseMessage(
 export default function ResourceFileUpload({
   resourceSlug,
   file,
+  files = [],
   disabled = false,
 }: ResourceFileUploadProps) {
   const router =
@@ -121,7 +123,7 @@ export default function ResourceFileUpload({
     useState<File | null>(null);
 
   const [fileType, setFileType] =
-    useState<ResourceFileType | "">(file?.fileType ?? "");
+    useState<ResourceFileType | "">(file?.fileType ?? files[0]?.fileType ?? "");
 
   const [dragging, setDragging] =
     useState(false);
@@ -134,6 +136,11 @@ export default function ResourceFileUpload({
 
   const [message, setMessage] =
     useState<Message | null>(null);
+
+  const attachments = [
+    ...(file ? [file] : []),
+    ...files,
+  ];
 
   function chooseFile(
     nextFile?: File
@@ -265,7 +272,7 @@ export default function ResourceFileUpload({
     }
   }
 
-  async function removeFile() {
+  async function removeFile(key: string) {
     if (
       !window.confirm(
         "Remove this file from the resource?"
@@ -280,7 +287,7 @@ export default function ResourceFileUpload({
     try {
       const response =
         await fetch(
-          `/api/resources/${resourceSlug}/file`,
+          `/api/resources/${resourceSlug}/file?key=${encodeURIComponent(key)}`,
           {
             method: "DELETE",
           }
@@ -334,12 +341,11 @@ export default function ResourceFileUpload({
     <section className="rounded-xl border border-gray-200 bg-white p-5">
       <div>
         <h2 className="text-sm font-bold text-gray-900">
-          Resource File
+          Resource Files
         </h2>
 
         <p className="mt-1 text-xs text-gray-500">
-          Upload the primary document associated
-          with this resource.
+          Upload one or more files associated with this resource.
         </p>
       </div>
 
@@ -356,46 +362,38 @@ export default function ResourceFileUpload({
         </div>
       )}
 
-      {file && (
-        <div className="mt-4 rounded-lg border border-gray-200 bg-gray-50 p-4">
+      {attachments.map((attachment) => (
+        <div
+          key={attachment.key}
+          className="mt-4 rounded-lg border border-gray-200 bg-gray-50 p-4"
+        >
           <div className="flex items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-gray-600 shadow-sm">
               <FileText className="h-5 w-5" />
             </div>
-
             <div className="min-w-0 flex-1">
               <p
                 className="truncate text-sm font-semibold text-gray-900"
-                title={
-                  file.originalName
-                }
+                title={attachment.originalName}
               >
-                {file.originalName}
+                {attachment.originalName}
               </p>
-
               <p className="mt-1 text-xs text-gray-500">
-                {formatFileSize(
-                  file.size
-                )}
+                {formatFileSize(attachment.size)}
                 {" · "}
-                {file.fileType || "Unspecified file type"}
+                {attachment.fileType || "Unspecified file type"}
                 {" · "}
-                {file.mimeType}
+                {attachment.mimeType}
               </p>
-
               <p className="mt-1 text-xs text-gray-400">
                 Stored using{" "}
-                {file.storageDriver ===
-                "s3"
-                  ? "S3 / MinIO"
-                  : "local storage"}
+                {attachment.storageDriver === "s3" ? "S3 / MinIO" : "local storage"}
               </p>
             </div>
           </div>
-
           <div className="mt-4 flex flex-wrap gap-2">
             <a
-              href={file.url}
+              href={attachment.url}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50"
@@ -403,15 +401,11 @@ export default function ResourceFileUpload({
               <Download className="h-4 w-4" />
               Open File
             </a>
-
             {!disabled && (
               <button
                 type="button"
-                onClick={removeFile}
-                disabled={
-                  deleting ||
-                  uploading
-                }
+                onClick={() => removeFile(attachment.key)}
+                disabled={deleting || uploading}
                 className="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-white px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {deleting ? (
@@ -419,13 +413,12 @@ export default function ResourceFileUpload({
                 ) : (
                   <Trash2 className="h-4 w-4" />
                 )}
-
                 Remove
               </button>
             )}
           </div>
         </div>
-      )}
+      ))}
 
       {!disabled && (
         <>
@@ -484,8 +477,7 @@ export default function ResourceFileUpload({
             </p>
 
             <p className="mt-1 text-xs text-gray-500">
-              PDF, Word, Excel, PowerPoint,
-              CSV, text or image files
+              PDF, Word, Excel, PowerPoint, CSV, text, images, audio or video
             </p>
 
             <button
@@ -508,7 +500,7 @@ export default function ResourceFileUpload({
               ref={inputRef}
               type="file"
               className="hidden"
-              accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.jpg,.jpeg,.png,.webp"
+              accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.jpg,.jpeg,.png,.webp,.mp3,.wav,.ogg,.m4a,.aac,.mp4,.webm,.mov,.avi,.mpeg,.mpg"
               disabled={!fileType || uploading || deleting}
               onChange={
                 handleFileChange
@@ -551,9 +543,7 @@ export default function ResourceFileUpload({
 
                   {uploading
                     ? "Uploading…"
-                    : file
-                      ? "Replace File"
-                      : "Upload File"}
+                    : "Add File"}
                 </button>
 
                 <button
@@ -581,7 +571,7 @@ export default function ResourceFileUpload({
         </>
       )}
 
-      {disabled && !file && (
+      {disabled && attachments.length === 0 && (
         <div className="mt-4 rounded-lg bg-gray-50 px-4 py-5 text-center">
           <p className="text-sm text-gray-500">
             No file has been attached to this

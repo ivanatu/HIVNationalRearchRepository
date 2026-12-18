@@ -117,6 +117,9 @@ export const s3StorageProvider:
         ContentType:
           input.mimeType,
 
+        ContentDisposition:
+          `attachment; filename*=UTF-8''${encodeURIComponent(input.originalName)}`,
+
         ContentLength:
           input.size,
 

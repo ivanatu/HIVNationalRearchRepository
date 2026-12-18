@@ -966,6 +966,7 @@ const canEditResource =
           <ResourceFileUpload
             resourceSlug={resource.slug}
             file={resource.file}
+            files={resource.files}
             disabled={!canEditResource}
           />
           <ResourceWorkflowHistory history={resource.workflowHistory ?? []} />

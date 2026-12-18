@@ -79,6 +79,7 @@ type ResourceDatabaseObject = {
   file?:
   | ResourceFileDatabaseObject
   | null;
+  files?: ResourceFileDatabaseObject[];
   fileUrl?: string;
   externalUrl?: string;
 
@@ -316,6 +317,9 @@ function mapResource(
       mapResourceFile(
         resource.file
       ),
+    files: (resource.files ?? [])
+      .map((file) => mapResourceFile(file))
+      .filter((file): file is NonNullable<Resource["file"]> => Boolean(file)),
 
     fileUrl:
       resource.file?.url ??
